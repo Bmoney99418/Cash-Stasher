@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d25"><meta name="description" content="Cash Stasher compares shopping listings and helps you find the lowest known total price.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Cash Stasher — Shop Smart. Save More.</title>
+<style>
+:root{--green:#18764a;--deep:#102d25;--mint:#e7f2eb;--ink:#17251f;--muted:#68766f;--line:#e4e9e5;--bg:#f7f8f6;--red:#a83242;--gold:#c7a45a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#edf4ee 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(118deg,#102d25 0%,#174b38 58%,#6e2635 140%);color:white;padding:26px 18px 36px;border-bottom:3px solid var(--gold)}
+header:after{content:"✦   ❄   ✧";position:absolute;right:5%;top:28px;color:#f0dfb3;opacity:.25;font-size:38px;letter-spacing:18px;pointer-events:none}
+.wrap{max-width:1000px;margin:auto;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b43b4b,#8e2638);border:1px solid #e4c77f88;display:grid;place-items:center;font-size:23px}
+.holiday{display:inline-flex;border:1px solid #ffffff35;background:#ffffff12;color:#f4e8c9;border-radius:999px;padding:6px 11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-top:20px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.06;margin:24px 0 8px}header p{color:#dbe8df;margin:0;max-width:620px}
+main{max-width:1000px;margin:-12px auto 40px;padding:0 16px}.panel,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #183c250b}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.field label{display:block;font-weight:700;font-size:13px;margin:0 0 6px}.field input,.field select{width:100%;padding:13px 12px;border:1px solid #cfd9d1;border-radius:11px;font:inherit;background:white;color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#f5f0e7;color:#704f24}.btn:disabled{opacity:.6;cursor:wait}
+.hint{font-size:13px;color:var(--muted);margin:12px 0 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 12px}.sectionhead h2{font-size:20px;margin:0}.sectionhead span{color:var(--muted);font-size:13px}
+.status{padding:12px 14px;border-radius:12px;background:#f2f6f3;color:#355344;font-size:13px;margin-top:12px}.status.error{background:#fff1f0;color:#8a302a}.status.warn{background:#fff8e9;color:#735b2b;border:1px solid #ead9ad}
+.results{display:grid;gap:12px;margin-top:16px}.offer{display:grid;grid-template-columns:90px 1fr auto;gap:15px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.offer.best{border:2px solid var(--green);background:#f4faf5}.thumb{width:90px;height:90px;border-radius:12px;object-fit:contain;background:#f3f6f3}.offer h3{margin:0 0 4px;font-size:16px}.offer p{margin:2px 0;color:var(--muted);font-size:13px}.price{text-align:right;white-space:nowrap;font-size:22px;font-weight:900;color:var(--green)}.price small{display:block;font-size:11px;color:var(--muted);font-weight:500}.tag{display:inline-block;background:#e3f4e8;color:#17643e;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:5px}
+a.buy{display:inline-block;color:#17643e;font-size:13px;font-weight:800;margin-top:5px;text-decoration:none}a.buy:hover{text-decoration:underline}
+.empty{text-align:center;padding:28px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}.health{font-size:11px;color:#dbe8df;margin-top:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}.offer{grid-template-columns:64px 1fr}.thumb{width:64px;height:64px}.price{grid-column:2;text-align:left}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">＄</div><div>CASH STASHER</div></div><div class="holiday">✦ Holiday deal season ✦</div><h1>Find it cheaper.<br><span style="color:#e5ca85">Keep the cash.</span></h1><p>Your shopping sidekick. Compare individual product listings and spot the lowest available total price.</p><div id="health" class="health">Checking search connection…</div><div class="actions"><button class="btn secondary" id="installBtn" hidden>＋ Install Cash Stasher</button></div></div></header>
+<main>
+<section class="panel">
+ <div class="grid">
+  <div class="field wide"><label for="item">What are you shopping for?</label><input id="item" autocomplete="off" placeholder="Try: brand new PS4 Slim 1TB"></div>
+  <div class="field"><label for="condition">Condition</label><select id="condition"><option value="new">New only</option><option value="any">Any condition</option><option value="used">Used or refurbished</option></select></div>
+  <div class="field"><label for="budget">Max budget ($)</label><input id="budget" type="number" min="0" step=".01" placeholder="No limit"></div>
+ </div>
+ <div class="actions"><button class="btn primary" id="searchBtn">⌕ Find cheapest listings</button><button class="btn secondary" id="clearBtn">Clear</button></div>
+ <p class="hint">Listings stay together on this page. Offers with known shipping totals rank first; shipping that cannot be confirmed is clearly marked.</p>
+</section>
+<div class="sectionhead"><h2>Product listings</h2><span>All offers together · cheapest first</span></div>
+<section class="card"><div id="status" class="status">Enter a product to search. Live product listings appear here after the server's search provider is configured.</div><div id="results" class="empty">Your individual listings will appear here.</div></section>
+</main><footer>Cash Stasher • Independent shopping helper • Verify seller, shipping, condition and return policy before buying.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(n){return "$"+Number(n).toFixed(2);}
+async function checkHealth(){try{const r=await fetch("/api/health");const d=await r.json();$("health").textContent=d.providerConfigured?"● Live product search connected":"● Website ready · product search key not configured";}catch{$("health").textContent="● Search connection unavailable";}}
+async function search(){
+ const q=$("item").value.trim();if(!q){$("item").focus();$("status").textContent="Enter an item to search.";return;}
+ const params=new URLSearchParams({q,condition:$("condition").value});if($("budget").value.trim())params.set("budget",$("budget").value);
+ $("status").className="status";$("status").textContent="Searching live product listings…";$("results").className="empty";$("results").textContent="Loading…";$("searchBtn").disabled=true;
+ try{
+  const r=await fetch("/api/search?"+params.toString());const data=await r.json();if(!r.ok)throw new Error(data.error||"Search failed.");
+  $("status").className="status";$("status").textContent=`${data.count} listings found for “${data.query}”. ${data.disclaimer}`;
+  if(!data.offers.length){$("results").className="empty";$("results").textContent="No matching listings found. Try a shorter product name or another condition.";return;}
+  $("results").className="results";
+  $("results").innerHTML=data.offers.map((o,i)=>`<article class="offer ${i===0&&o.total!==null?"best":""}">
+   ${o.image?`<img class="thumb" src="${esc(o.image)}" alt="" loading="lazy">`:`<div class="thumb"></div>`}
+   <div><h3>${esc(o.title)}</h3><p><b>${esc(o.merchant)}</b> · ${esc(o.condition)}</p><p>Item ${money(o.price)} · ${esc(o.shippingLabel)}</p>${o.rating?`<p>★ ${esc(o.rating)} ${o.reviews?`(${esc(o.reviews)} reviews)`:""}</p>`:""}${o.note?`<p>${esc(o.note)}</p>`:""}<p class="hint">Listing details shown in Cash Stasher</p></div>
+   <div class="price">${esc(o.totalLabel)}<small>${o.total===null?"item price "+money(o.price):"item + known shipping"}</small>${i===0&&o.total!==null?'<span class="tag">Lowest known total</span>':""}</div></article>`).join("");
+ }catch(e){$("status").className="status error";$("status").textContent=e.message;$("results").className="empty";$("results").textContent="No listings loaded.";}
+ finally{$("searchBtn").disabled=false;}
+}
+$("searchBtn").addEventListener("click",search);$("item").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+$("clearBtn").addEventListener("click",()=>{$("item").value="";$("budget").value="";$("condition").value="new";$("status").className="status";$("status").textContent="Enter a product to search."; $("results").className="empty";$("results").textContent="Your individual listings will appear here.";});
+let installPrompt = null;
+const installBtn = $("installBtn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+  installBtn.textContent = "Cash Stasher installed";
+  installBtn.hidden = false;
+  installBtn.disabled = true;
+});
+checkHealth();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script></body></html>
