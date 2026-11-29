@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cash-stasher
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SERPAPI_KEY
+        sync: false
